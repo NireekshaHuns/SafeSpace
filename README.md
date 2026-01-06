@@ -1,4 +1,42 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# SafeSpace - Women's Safety App
+
+SafeSpace is a React Native mobile application designed to enhance women's safety through emergency features, location sharing, and quick access to emergency contacts.
+
+## Features
+
+- **Emergency SOS**: Quick access emergency button to alert contacts and share location
+- **Emergency Contacts**: Manage trusted contacts who will be notified in emergencies
+- **Safety Tips**: Helpful safety guidelines and best practices
+- **Profile Management**: User settings and preferences
+- **Bottom Tab Navigation**: Easy navigation between main features
+
+## Tech Stack
+
+- React Native 0.83.1
+- TypeScript
+- React Navigation (Bottom Tabs & Native Stack)
+- React Native Safe Area Context
+
+## Project Structure
+
+```
+SafeSpace/
+├── src/
+│   ├── screens/          # App screens
+│   │   ├── HomeScreen.tsx
+│   │   ├── EmergencyScreen.tsx
+│   │   ├── ContactsScreen.tsx
+│   │   └── ProfileScreen.tsx
+│   ├── navigation/       # Navigation configuration
+│   │   └── AppNavigator.tsx
+│   ├── types/           # TypeScript type definitions
+│   │   └── navigation.ts
+│   ├── components/      # Reusable components
+│   ├── utils/           # Utility functions
+│   └── assets/          # Images, fonts, etc.
+├── App.tsx              # Root component
+└── package.json
+```
 
 # Getting Started
 
