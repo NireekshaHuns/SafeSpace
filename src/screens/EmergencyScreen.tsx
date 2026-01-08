@@ -1,16 +1,11 @@
-import React, {useState} from 'react';
-import {View, Text, StyleSheet, TouchableOpacity, Alert} from 'react-native';
+import React from 'react';
+import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
+import SOSButton from '../components/SOSButton';
 
 const EmergencyScreen = () => {
-  const [sosActive, setSosActive] = useState(false);
-
-  const handleEmergencySOS = () => {
-    setSosActive(true);
-    Alert.alert(
-      'Emergency SOS Activated',
-      'Your emergency contacts have been notified and your location has been shared.',
-      [{text: 'OK', onPress: () => setSosActive(false)}],
-    );
+  const handleEmergency = (location: {latitude: number; longitude: number}) => {
+    console.log('Emergency activated at:', location);
+    // Later: send to backend, notify contacts
   };
 
   return (
@@ -18,21 +13,16 @@ const EmergencyScreen = () => {
       <View style={styles.content}>
         <Text style={styles.title}>Emergency SOS</Text>
         <Text style={styles.description}>
-          Press and hold the button below to activate emergency alert
+          Tap the button below to activate emergency alert
         </Text>
 
-        <TouchableOpacity
-          style={[styles.sosButton, sosActive && styles.sosButtonActive]}
-          onPress={handleEmergencySOS}
-          activeOpacity={0.8}>
-          <Text style={styles.sosButtonText}>SOS</Text>
-        </TouchableOpacity>
+        <SOSButton onEmergency={handleEmergency} />
 
         <Text style={styles.info}>
           This will:
-          {'\n'}- Send your location to emergency contacts
-          {'\n'}- Start recording audio
-          {'\n'}- Call emergency services
+          {'\n'}- Get your current location
+          {'\n'}- Send alert to emergency contacts
+          {'\n'}- Share your GPS coordinates
         </Text>
       </View>
 
@@ -72,33 +62,12 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 40,
   },
-  sosButton: {
-    width: 200,
-    height: 200,
-    borderRadius: 100,
-    backgroundColor: '#DC2626',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 30,
-    shadowColor: '#DC2626',
-    shadowOffset: {width: 0, height: 4},
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
-  },
-  sosButtonActive: {
-    backgroundColor: '#991B1B',
-  },
-  sosButtonText: {
-    fontSize: 48,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-  },
   info: {
     fontSize: 14,
     color: '#6B7280',
     textAlign: 'center',
     lineHeight: 22,
+    marginTop: 30,
   },
   quickContacts: {
     padding: 20,

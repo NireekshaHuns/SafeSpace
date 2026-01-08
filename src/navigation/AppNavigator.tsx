@@ -1,8 +1,8 @@
-import React, {useState} from 'react';
-import {NavigationContainer} from '@react-navigation/native';
-import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {BottomTabParamList} from '../types/navigation';
+import React, { useState } from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { BottomTabParamList } from '../types/navigation';
 
 // Import auth screens
 import LoginScreen from '../screens/LoginScreen';
@@ -31,7 +31,8 @@ const MainTabs = () => {
         },
         tabBarActiveTintColor: '#8B5CF6',
         tabBarInactiveTintColor: '#9CA3AF',
-      }}>
+      }}
+    >
       <Tab.Screen
         name="Home"
         component={HomeScreen}
@@ -71,11 +72,11 @@ const MainTabs = () => {
 const AppNavigator = () => {
   // TODO: Later this will check if user is logged in from storage
   // For now, we'll start with auth screens
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(true); // Temporarily true for testing
 
   return (
     <NavigationContainer>
-      <Stack.Navigator screenOptions={{headerShown: false}}>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
         {!isLoggedIn ? (
           // Auth Stack - Login/Signup screens
           <>

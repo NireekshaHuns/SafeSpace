@@ -1,7 +1,13 @@
 import React from 'react';
 import {View, Text, StyleSheet, TouchableOpacity, ScrollView} from 'react-native';
+import {useNavigation} from '@react-navigation/native';
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs';
+import {BottomTabParamList} from '../types/navigation';
+
+type HomeScreenNavigationProp = BottomTabNavigationProp<BottomTabParamList, 'Home'>;
 
 const HomeScreen = () => {
+  const navigation = useNavigation<HomeScreenNavigationProp>();
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>
@@ -10,7 +16,9 @@ const HomeScreen = () => {
       </View>
 
       <View style={styles.quickActions}>
-        <TouchableOpacity style={[styles.actionButton, styles.emergencyButton]}>
+        <TouchableOpacity
+          style={[styles.actionButton, styles.emergencyButton]}
+          onPress={() => navigation.navigate('Emergency')}>
           <Text style={styles.actionButtonText}>Emergency SOS</Text>
         </TouchableOpacity>
 
